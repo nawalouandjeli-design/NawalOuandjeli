@@ -8,3 +8,17 @@ figure = px.pie(données, values='qte', names='region', title='quantité vendue 
 figure.write_html('ventes-par-region.html')
 
 print('ventes-par-région.html généré avec succès !')
+
+figure = px.pie(données, values='qte', names='produit', title='quantité vendue par produit')
+
+figure.write_html('ventes-par-produit.html')
+
+print('ventes-par-produit.html généré avec succès !')
+
+données ['chiffre_affaire']= données ['qte'] * données ['prix']
+
+figure = px.pie(données, values='chiffre_affaire', names='produit', title='chiffre-affaires-par-produit')
+
+figure.write_html('chiffre-affaires-par-produit.html')
+
+print('chiffre-affaires-par-produit.html généré avec succès !')
